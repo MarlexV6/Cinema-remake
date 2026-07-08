@@ -1,0 +1,43 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  font-family: $font-body;
+  color: $text-primary;
+  padding: 4px;
+}
+
+.cell {
+  @include glass-card;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: center;
+  flex: 1;
+}
+
+.cellLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-muted;
+}
+
+.cinema {
+  flex: 2;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.date,
+.time {
+  font-size: 14px;
+  color: $accent-light;
+}

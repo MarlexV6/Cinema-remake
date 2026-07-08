@@ -1,0 +1,124 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.page {
+  padding-top: calc($header-offset + 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $text-primary;
+  min-height: 70vh;
+  padding-bottom: 60px;
+}
+
+.card {
+  @include glass-card;
+  width: 90%;
+  max-width: 420px;
+  padding: 40px 36px;
+  box-shadow: $shadow-md;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: 26px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.subtitle {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $text-muted;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: $font-body;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $text-muted;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: $radius-md;
+  border: 1px solid $border-medium;
+  background: rgba($white, 0.04);
+  color: $text-primary;
+  font-family: $font-body;
+  font-size: 15px;
+  transition: border-color $transition-fast;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba($accent, 0.6);
+  }
+}
+
+.entryBtn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 14px;
+  border-radius: $radius-md;
+  border: none;
+  background: $red;
+  color: $white;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background $transition-fast, transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: lighten($red, 6%);
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $red;
+  text-align: center;
+}
+
+.footerText {
+  margin-top: 20px;
+  text-align: center;
+  font-family: $font-body;
+  font-size: 14px;
+  color: $text-muted;
+
+  a {
+    color: $accent-light;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+}

@@ -1,0 +1,91 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.card {
+  width: 220px;
+  @include hover-lift;
+}
+
+.posterWrap {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-subtle;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform $transition-base;
+}
+
+.card:hover .poster {
+  transform: scale(1.04);
+}
+
+.ageBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: $red;
+  color: $white;
+  font-family: $font-heading;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+}
+
+.body {
+  padding: 14px 4px 4px;
+}
+
+.title {
+  font-family: $font-heading;
+  color: $text-primary;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.genre {
+  font-family: $font-body;
+  color: $text-muted;
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+.detailBtn {
+  display: block;
+  text-align: center;
+  background: transparent;
+  border: 1px solid rgba($accent, 0.5);
+  border-radius: $radius-md;
+  color: $accent-light;
+  padding: 10px 0;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $accent;
+    border-color: $accent;
+    color: $bg-base;
+  }
+}

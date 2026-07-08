@@ -1,0 +1,51 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.page {
+  padding-top: calc($header-offset + 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: $text-primary;
+  min-height: 70vh;
+  padding-bottom: 60px;
+}
+
+.code {
+  font-family: $font-heading;
+  font-size: clamp(64px, 15vw, 120px);
+  line-height: 1;
+  color: rgba($accent, 0.25);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.text {
+  font-family: $font-body;
+  font-size: 16px;
+  color: $text-muted;
+  margin-bottom: 32px;
+}
+
+.homeLink {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: $radius-md;
+  background: $red;
+  color: $white;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background $transition-fast, transform $transition-fast;
+
+  &:hover {
+    background: lighten($red, 6%);
+    transform: translateY(-1px);
+  }
+}

@@ -1,0 +1,140 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  z-index: 100;
+  transform: translateX(-100%);
+  transition: transform $transition-base;
+  background: linear-gradient(165deg, $bg-elevated 0%, $bg-base 100%);
+  border-right: 1px solid $border-subtle;
+  overflow-y: auto;
+  pointer-events: none;
+  box-shadow: $shadow-lg;
+}
+
+.header.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.menuContent {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 32px 24px;
+  min-height: 100vh;
+  gap: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+
+  &:hover .logoMark {
+    background: $red;
+  }
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: $accent;
+  color: $bg-base;
+  font-family: $font-heading;
+  font-size: 22px;
+  border-radius: $radius-md;
+  transition: background $transition-fast;
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logoTitle {
+  font-family: $font-heading;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: $text-primary;
+}
+
+.logoSub {
+  font-family: $font-body;
+  font-size: 11px;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navLink {
+  display: block;
+  padding: 14px 18px;
+  border-radius: $radius-md;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 500;
+  color: $text-secondary;
+  border: 1px solid transparent;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba($white, 0.06);
+    border-color: $border-subtle;
+  }
+}
+
+.navLinkActive {
+  color: $accent-light;
+  background: $accent-dim;
+  border-color: rgba($accent, 0.25);
+}
+
+.userName {
+  display: block;
+  padding: 14px 18px;
+  font-family: $font-body;
+  font-size: 14px;
+  color: $accent-light;
+}
+
+.logoutBtn {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: $radius-md;
+  border: 1px solid $border-medium;
+  background: transparent;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 500;
+  color: $text-secondary;
+  cursor: pointer;
+  text-align: left;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba($red, 0.4);
+    background: $red-dim;
+  }
+}

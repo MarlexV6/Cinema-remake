@@ -1,0 +1,39 @@
+@import './variables.scss';
+
+@mixin page-container {
+  width: 90%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+}
+
+@mixin section-title {
+  font-family: $font-heading;
+  font-size: 22px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba($accent, 0.35);
+  color: $text-primary;
+}
+
+@mixin glass-card {
+  background: rgba($white, 0.04);
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  backdrop-filter: blur(12px);
+}
+
+@mixin hover-lift {
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}

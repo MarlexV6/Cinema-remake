@@ -1,0 +1,274 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.page {
+  padding-top: $header-offset;
+  padding-bottom: 48px;
+  color: $text-primary;
+}
+
+.status {
+  @include page-container;
+  text-align: center;
+  padding: 80px 0;
+  color: $text-muted;
+  font-family: $font-body;
+  font-size: 16px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: blur(24px);
+  transform: scale(1.08);
+  opacity: 0.35;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba($bg-base, 0.4) 0%,
+    rgba($bg-base, 0.85) 60%,
+    $bg-base 100%
+  );
+}
+
+.heroContent {
+  @include page-container;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 40px 0 48px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+}
+
+.posterWrap {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  border: 1px solid $border-subtle;
+}
+
+.poster {
+  display: block;
+  width: 280px;
+  height: 420px;
+  object-fit: cover;
+
+  @media (max-width: 768px) {
+    width: 240px;
+    height: 360px;
+  }
+}
+
+.ageBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: $red;
+  color: $white;
+  font-family: $font-heading;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.2;
+  color: $text-primary;
+  margin-bottom: 20px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+}
+
+.metaItem {
+  @include glass-card;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  font-family: $font-body;
+  font-size: 14px;
+  color: $text-primary;
+}
+
+.metaLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-muted;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-medium;
+  background: rgba($white, 0.06);
+  color: $text-secondary;
+  font-family: $font-body;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $accent;
+    color: $accent-light;
+  }
+}
+
+.description {
+  font-family: $font-body;
+  font-size: 15px;
+  line-height: 1.75;
+  color: $text-secondary;
+  max-width: 640px;
+}
+
+.section {
+  @include page-container;
+  margin-bottom: 48px;
+}
+
+.sectionTitle {
+  @include section-title;
+}
+
+.trailer {
+  display: flex;
+  justify-content: center;
+
+  iframe {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+    background: $bg-surface;
+  }
+}
+
+.trailerLink {
+  display: block;
+  width: fit-content;
+  margin: 16px auto 0;
+  font-family: $font-body;
+  font-size: 14px;
+  color: $accent-light;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sessionBtn {
+  width: 100%;
+  padding: 0;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  background: transparent;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    border-color: rgba($accent, 0.4);
+    background: rgba($white, 0.03);
+  }
+}
+
+.sessionBtnActive {
+  border-color: $accent;
+  background: $accent-dim;
+  box-shadow: 0 0 0 1px rgba($accent, 0.25);
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 0;
+  color: $text-muted;
+  font-family: $font-body;
+}
+
+.tickets {
+  @include glass-card;
+  max-width: 800px;
+  margin: 24px auto 0;
+  padding: 20px 24px;
+  text-align: center;
+  font-family: $font-body;
+  font-size: 15px;
+  color: $text-secondary;
+
+  strong {
+    color: $accent-light;
+  }
+}
+
+.recommendations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 28px;
+  justify-items: center;
+}
